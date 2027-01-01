@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>МИНДАЛЬ — Студия маникюра, бровей и ресниц</title>
+  <meta name="description" content="Спокойный уход за руками, бровями и ресницами в центре города. Работа в 4 руки, стерилизация по СанПиН, онлайн-запись." />
+
+  <!-- Подключение шрифтов Cormorant Garamond и Manrope с кириллицей -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            porcelain: '#F6F1EB',
+            linen: '#EDE5DC',
+            espresso: '#1E1916',
+            coffee: '#6A5E56',
+            terracotta: '#9B5A44',
+            terracottaHover: '#844A36',
+            hairline: '#DDD3C8',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      background-color: #F6F1EB;
+      color: #1E1916;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Тёплая подложка под фото на время загрузки */
+    .img-warm-bg {
+      background-color: #E5DBD0;
+    }
+
+    /* Арочная рамка для фото в Hero */
+    .arch-frame {
+      border-radius: 999px 999px 20px 20px;
+    }
+
+    /* Плавное появление плавающей панели визита */
+    .floating-bar {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+    }
+    .floating-bar-hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Анимация боковой шторки (справа на ПК, снизу на мобильном) */
+    .drawer-panel {
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer-closed-mobile {
+      transform: translateY(100%);
+    }
+    @media (min-width: 1024px) {
+      .drawer-closed-mobile {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Скрытие полосы прокрутки для горизонтальных чипов */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta/20 selection:text-espresso pb-28 lg:pb-12">
+
+  <!-- ==================== 1. МИНИМАЛИСТИЧНАЯ ШАПКА ==================== -->
+  <header class="sticky top-0 z-40 bg-porcelain/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-18 py-3.5 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <span class="w-8 h-8 rounded-full border border-espresso/25 flex items-center justify-center group-hover:border-terracotta transition-colors">
+          <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3C8.5 7 7 10.5 7 14a5 5 0 0 0 10 0c0-3.5-1.5-7-5-11Z"></path>
+            <path d="M12 19V11"></path>
+          </svg>
+        </span>
+        <span class="font-serif text-2xl sm:text-[26px] font-semibold tracking-[0.14em] text-espresso uppercase leading-none">МИНДАЛЬ</span>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm text-coffee" aria-label="Основная навигация">
+        <a href="#services" class="hover:text-espresso transition-colors">Услуги и цены</a>
+        <a href="#portfolio" class="hover:text-espresso transition-colors">Работы</a>
+        <a href="#masters" class="hover:text-espresso transition-colors">Мастера</a>
+        <a href="#standards" class="hover:text-espresso transition-colors">Стандарты</a>
+        <a href="#contacts" class="hover:text-espresso transition-colors">Контакты</a>
+      </nav>
+
+      <!-- Кнопка шторки визита + мобильное меню -->
+      <div class="flex items-center gap-2.5">
+        <button
+          id="headerVisitBtn"
+          type="button"
+          class="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-porcelain text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+        >
+          <span>Ваш визит</span>
+          <span
+            id="headerVisitCount"
+            class="min-w-[20px] h-5 px-1.5 rounded-full bg-porcelain/15 text-porcelain text-[11px] font-semibold inline-flex items-center justify-center"
+          >0</span>
+        </button>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+          class="lg:hidden p-2.5 rounded-full border border-hairline text-espresso hover:border-espresso/40 transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильное меню (Drawer) -->
+  <div id="mobileMenu" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="mobileMenuBackdrop" class="absolute inset-0 bg-espresso/35 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-72 max-w-[85vw] bg-porcelain border-l border-hairline p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-hairline">
+          <span class="font-serif text-xl font-semibold tracking-[0.14em] text-espresso uppercase">МИНДАЛЬ</span>
+          <button id="closeMobileMenuBtn" type="button" aria-label="Закрыть меню" class="p-2 rounded-full text-coffee hover:text-espresso hover:bg-linen transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="mt-6 flex flex-col gap-1 text-base text-espresso">
+          <a href="#services" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-linen transition-colors">Услуги и цены</a>
+          <a href="#portfolio" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-linen transition-colors">Работы</a>
+          <a href="#masters" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-linen transition-colors">Мастера</a>
+          <a href="#standards" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-linen transition-colors">Стандарты</a>
+          <a href="#contacts" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-linen transition-colors">Контакты</a>
+        </nav>
+      </div>
+
+      <div class="pt-5 border-t border-hairline space-y-3">
+        <div class="text-xs text-coffee">ул. Свободы, 34 • Ежедневно 09:00–21:00</div>
+        <button id="mobileMenuBookBtn" type="button" class="w-full py-3 px-4 rounded-full bg-espresso hover:bg-terracotta text-porcelain text-sm font-medium transition-colors cursor-pointer">
+          Открыть запись
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ==================== 2. EDITORIAL HERO ==================== -->
+    <section class="border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Левая колонка -->
+          <div class="lg:col-span-7">
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">
+              Студия ухода • ул. Свободы, 34
+            </p>
+
+            <h1 class="mt-4 font-serif text-4xl sm:text-5xl lg:text-[62px] font-medium text-espresso leading-[1.05] tracking-tight">
+              Спокойный уход за руками,
+              <em class="italic font-normal text-terracotta">бровями и ресницами</em>
+              в центре города
+            </h1>
+
+            <p class="mt-6 text-sm sm:text-base text-coffee max-w-xl leading-relaxed">
+              Делаем маникюр, педикюр и оформление бровей в тихой светлой студии — можно совместить процедуры в 4 руки за один визит. Инструменты проходят трёхэтапную стерилизацию и вскрываются в крафт-пакете при вас.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a
+                href="#services"
+                class="px-7 py-3.5 rounded-full bg-espresso hover:bg-terracotta text-porcelain text-sm font-medium text-center transition-colors"
+              >
+                Собрать визит
+              </a>
+              <button
+                id="heroBookNowBtn"
+                type="button"
+                class="px-7 py-3.5 rounded-full border border-espresso/25 hover:border-espresso text-espresso text-sm font-medium text-center transition-colors cursor-pointer"
+              >
+                Записаться сразу
+              </button>
+            </div>
+
+            <!-- Короткие факты без лишнего шума -->
+            <div class="mt-10 pt-6 border-t border-hairline grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-medium text-espresso">4 руки</div>
+                <div class="text-xs text-coffee mt-0.5">без доплаты</div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-medium text-espresso">ГП-10</div>
+                <div class="text-xs text-coffee mt-0.5">стерилизация</div>
+              </div>
+              <div>
+                <div class="font-serif text-2xl sm:text-3xl font-medium text-espresso">7 дней</div>
+                <div class="text-xs text-coffee mt-0.5">гарантия покрытия</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Арочное фото + плашка графика -->
+          <div class="lg:col-span-5">
+            <div class="relative max-w-md mx-auto lg:ml-auto">
+              <div class="arch-frame overflow-hidden border border-hairline img-warm-bg aspect-[4/5] shadow-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80"
+                  alt="Эстетичный нюдовый маникюр в студии МИНДАЛЬ"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EDE5DC/6A5E56?text=%D0%9C%D0%98%D0%9D%D0%94%D0%90%D0%9B%D0%AC';"
+                />
+              </div>
+
+              <!-- Аккуратная плашка с графиком -->
+              <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-6 sm:right-6 rounded-2xl bg-porcelain/95 backdrop-blur-sm border border-hairline px-5 py-3.5 shadow-sm flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-terracotta shrink-0"></span>
+                  <span class="text-xs sm:text-[13px] font-medium text-espresso">Ежедневно 09:00–21:00 • 4 руки без доплаты за скорость</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ИНТЕРАКТИВНОЕ МЕНЮ УСЛУГ ==================== -->
+    <section id="services" class="py-16 sm:py-22 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Меню услуг</p>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+              Соберите свой визит
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-coffee">
+              Отметьте нужные процедуры — система сразу посчитает общее время и ориентировочную стоимость.
+            </p>
+          </div>
+
+          <!-- Вкладки категорий -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Категории услуг" id="serviceTabs">
+            <button type="button" data-cat="manicure" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-espresso text-porcelain border-espresso cursor-pointer">
+              Маникюр
+            </button>
+            <button type="button" data-cat="pedicure" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-transparent text-coffee border-hairline hover:border-espresso/40 hover:text-espresso cursor-pointer">
+              Педикюр
+            </button>
+            <button type="button" data-cat="brows" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-transparent text-coffee border-hairline hover:border-espresso/40 hover:text-espresso cursor-pointer">
+              Брови и ресницы
+            </button>
+            <button type="button" data-cat="complex" class="service-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-transparent text-coffee border-hairline hover:border-espresso/40 hover:text-espresso cursor-pointer">
+              Комплексы в 4 руки
+            </button>
+          </div>
+        </div>
+
+        <!-- Список услуг текущей категории -->
+        <div id="servicesList" class="mt-10 divide-y divide-hairline border-t border-b border-hairline"></div>
+
+        <!-- Честная сноска -->
+        <p class="mt-5 text-xs text-coffee leading-relaxed">
+          Итоговая стоимость предварительная и уточняется мастером перед началом процедуры (не является публичной офертой).
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4. КОМАНДА МАСТЕРОВ И БЛИЖАЙШИЕ ОКОШКИ ==================== -->
+    <section id="masters" class="py-16 sm:py-22 border-b border-hairline bg-linen/45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-xl">
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Команда</p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+            Мастера и ближайшие окошки
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-coffee">
+            Нажмите на удобное время под карточкой мастера — откроется запись с уже выбранным специалистом и слотом.
+          </p>
+        </div>
+
+        <div id="mastersGrid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ГАЛЕРЕЯ РАБОТ «ПОРТФОЛИО СТУДИИ» ==================== -->
+    <section id="portfolio" class="py-16 sm:py-22 border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Работы</p>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+              Портфолио студии
+            </h2>
+          </div>
+
+          <!-- Фильтры галереи -->
+          <div class="flex flex-wrap gap-2" id="portfolioFilters">
+            <button type="button" data-filter="all" class="portfolio-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-espresso text-porcelain border-espresso cursor-pointer">
+              Все
+            </button>
+            <button type="button" data-filter="manicure" class="portfolio-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-transparent text-coffee border-hairline hover:border-espresso/40 hover:text-espresso cursor-pointer">
+              Маникюр
+            </button>
+            <button type="button" data-filter="brows" class="portfolio-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-transparent text-coffee border-hairline hover:border-espresso/40 hover:text-espresso cursor-pointer">
+              Брови и ресницы
+            </button>
+            <button type="button" data-filter="pedicure" class="portfolio-filter px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors bg-transparent text-coffee border-hairline hover:border-espresso/40 hover:text-espresso cursor-pointer">
+              Педикюр
+            </button>
+          </div>
+        </div>
+
+        <div id="portfolioGrid" class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. СТАНДАРТЫ СТУДИИ (ВМЕСТО ФЕЙКОВЫХ ОТЗЫВОВ) ==================== -->
+    <section id="standards" class="py-16 sm:py-22 border-b border-hairline bg-linen/45">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="max-w-xl">
+          <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Подход к работе</p>
+          <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+            Стандарты студии
+          </h2>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+          <!-- 01 -->
+          <div class="pt-6 border-t border-hairline">
+            <div class="font-serif text-4xl sm:text-5xl font-normal text-terracotta leading-none">01</div>
+            <h3 class="mt-4 text-lg font-semibold text-espresso">Трёхэтапная стерилизация по СанПиН</h3>
+            <p class="mt-2 text-sm text-coffee leading-relaxed">
+              После каждого гостя инструменты проходят дезинфекцию в ультразвуковой мойке, предстерилизационную очистку и обработку в сухожаре ГП-10. Крафт-пакет с индикатором вскрывается строго при вас.
+            </p>
+          </div>
+
+          <!-- 02 -->
+          <div class="pt-6 border-t border-hairline">
+            <div class="font-serif text-4xl sm:text-5xl font-normal text-terracotta leading-none">02</div>
+            <h3 class="mt-4 text-lg font-semibold text-espresso">Одноразовые расходники и проверенные материалы</h3>
+            <p class="mt-2 text-sm text-coffee leading-relaxed">
+              Пилки, бафы, щёточки и апельсиновые палочки всегда индивидуальные — после процедуры их можно забрать с собой. Работаем на сертифицированных базах и составах с деликатным pH.
+            </p>
+          </div>
+
+          <!-- 03 -->
+          <div class="pt-6 border-t border-hairline">
+            <div class="font-serif text-4xl sm:text-5xl font-normal text-terracotta leading-none">03</div>
+            <h3 class="mt-4 text-lg font-semibold text-espresso">Работа в 4 руки без доплаты за скорость</h3>
+            <p class="mt-2 text-sm text-coffee leading-relaxed">
+              Можно совместить маникюр с педикюром или оформлением бровей в анатомическом кресле-реклайнере. Два мастера работают синхронно — вы экономите до двух часов без наценки.
+            </p>
+          </div>
+
+          <!-- 04 -->
+          <div class="pt-6 border-t border-hairline">
+            <div class="font-serif text-4xl sm:text-5xl font-normal text-terracotta leading-none">04</div>
+            <h3 class="mt-4 text-lg font-semibold text-espresso">Тихая атмосфера и свежесваренный кофе</h3>
+            <p class="mt-2 text-sm text-coffee leading-relaxed">
+              Никакого навязчивого общения и громкой музыки. Предложим фильтр-кофе, капучино на растительном молоке, церемониальную матчу или травяной чай, пока вы отдыхаете.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. КОНТАКТЫ И КАК НАС НАЙТИ ==================== -->
+    <section id="contacts" class="py-16 sm:py-22">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Левая часть: данные и кнопки связи -->
+          <div class="lg:col-span-5">
+            <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-medium">Контакты</p>
+            <h2 class="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-espresso leading-tight">
+              Как нас найти
+            </h2>
+
+            <div class="mt-8 space-y-5 text-sm">
+              <div class="pb-4 border-b border-hairline">
+                <div class="text-xs uppercase tracking-wider text-coffee">Адрес</div>
+                <div class="mt-1 font-medium text-espresso">ул. Свободы, 34 (вход со двора, 1 этаж)</div>
+                <div class="mt-0.5 text-xs text-coffee">Бесплатная парковка для гостей студии во дворе</div>
+              </div>
+
+              <div class="pb-4 border-b border-hairline">
+                <div class="text-xs uppercase tracking-wider text-coffee">Телефон</div>
+                <a href="tel:+79005553535" class="mt-1 inline-block font-medium text-base text-espresso hover:text-terracotta transition-colors">
+                  +7 (900) 555-35-35
+                </a>
+              </div>
+
+              <div class="pb-4 border-b border-hairline">
+                <div class="text-xs uppercase tracking-wider text-coffee">График работы</div>
+                <div class="mt-1 font-medium text-espresso">Ежедневно с 09:00 до 21:00</div>
+              </div>
+            </div>
+
+            <!-- Прямые кнопки связи -->
+            <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+              <a
+                href="https://t.me/mindal_beauty_demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-full bg-espresso hover:bg-terracotta text-porcelain text-xs sm:text-sm font-medium text-center transition-colors"
+              >
+                Написать в Telegram
+              </a>
+              <a
+                href="https://wa.me/79005553535"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-5 py-3 rounded-full border border-espresso/25 hover:border-espresso text-espresso text-xs sm:text-sm font-medium text-center transition-colors"
+              >
+                Написать в WhatsApp
+              </a>
+              <button
+                id="contactsBookBtn"
+                type="button"
+                class="px-5 py-3 rounded-full bg-linen hover:bg-hairline/70 border border-hairline text-espresso text-xs sm:text-sm font-medium text-center transition-colors cursor-pointer"
+              >
+                Онлайн-запись
+              </button>
+            </div>
+          </div>
+
+          <!-- Правая часть: Архитектурная схема проезда -->
+          <div class="lg:col-span-7">
+            <div class="rounded-3xl bg-linen border border-hairline p-5 sm:p-8">
+              <div class="flex items-center justify-between gap-2 text-xs text-coffee mb-4">
+                <span class="font-medium text-espresso">Схема прохода • Центр города</span>
+                <span>5 минут от остановки «Площадь Юности»</span>
+              </div>
+
+              <div class="rounded-2xl bg-porcelain border border-hairline overflow-hidden p-4">
+                <svg viewBox="0 0 640 320" class="w-full h-auto" role="img" aria-label="Схема проезда к студии МИНДАЛЬ на ул. Свободы, 34">
+                  <!-- Кварталы -->
+                  <rect x="0" y="0" width="640" height="320" fill="#F6F1EB" />
+                  <rect x="30" y="30" width="180" height="105" rx="12" fill="#EDE5DC" />
+                  <rect x="255" y="30" width="195" height="105" rx="12" fill="#EDE5DC" />
+                  <rect x="495" y="30" width="115" height="105" rx="12" fill="#EDE5DC" />
+                  <rect x="30" y="185" width="180" height="105" rx="12" fill="#EDE5DC" />
+                  <rect x="255" y="185" width="195" height="105" rx="12" fill="#EDE5DC" />
+                  <rect x="495" y="185" width="115" height="105" rx="12" fill="#EDE5DC" />
+
+                  <!-- Дороги -->
+                  <path d="M0 160 H640" stroke="#FFFFFF" stroke-width="26" />
+                  <path d="M232 0 V320" stroke="#FFFFFF" stroke-width="22" />
+                  <path d="M472 0 V320" stroke="#FFFFFF" stroke-width="22" />
+
+                  <!-- Ось улиц -->
+                  <path d="M0 160 H640" stroke="#DDD3C8" stroke-width="1" stroke-dasharray="6 6" />
+                  <text x="58" y="164" fill="#6A5E56" font-size="11" font-family="Manrope, sans-serif" letter-spacing="1">УЛ. СВОБОДЫ</text>
+                  <text x="488" y="164" fill="#6A5E56" font-size="11" font-family="Manrope, sans-serif">К ЦЕНТРУ →</text>
+
+                  <!-- Парковка -->
+                  <rect x="275" y="88" width="46" height="24" rx="6" fill="#F6F1EB" stroke="#DDD3C8" />
+                  <text x="298" y="104" text-anchor="middle" fill="#6A5E56" font-size="11" font-weight="600" font-family="Manrope, sans-serif">P</text>
+
+                  <!-- Маршрут во двор -->
+                  <path d="M352 160 V112" stroke="#9B5A44" stroke-width="2" stroke-dasharray="4 4" />
+
+                  <!-- Точка студии -->
+                  <circle cx="352" cy="96" r="18" fill="#9B5A44" fill-opacity="0.16" />
+                  <circle cx="352" cy="96" r="7" fill="#9B5A44" />
+                  <rect x="372" y="72" width="128" height="44" rx="10" fill="#1E1916" />
+                  <text x="386" y="92" fill="#F6F1EB" font-size="12" font-weight="600" font-family="Manrope, sans-serif">МИНДАЛЬ</text>
+                  <text x="386" y="107" fill="#DDD3C8" font-size="10" font-family="Manrope, sans-serif">ул. Свободы, 34</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="border-t border-hairline py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-coffee">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-lg font-semibold tracking-[0.14em] text-espresso uppercase">МИНДАЛЬ</span>
+        <span>•</span>
+        <button id="footerPolicyBtn" type="button" class="underline underline-offset-4 hover:text-espresso transition-colors cursor-pointer">
+          Политика обработки персональных данных
+        </button>
+      </div>
+      <div>Демонстрационный сайт-шаблон • Все контакты и имена приведены для примера</div>
+    </div>
+  </footer>
+
+  <!-- ==================== ПЛАВАЮЩАЯ ПАНЕЛЬ ВЫБРАННОГО ВИЗИТА ==================== -->
+  <div id="floatingVisitBar" class="floating-bar floating-bar-hidden fixed bottom-4 left-4 right-4 z-30 max-w-2xl mx-auto">
+    <div class="rounded-2xl bg-espresso text-porcelain px-5 py-3.5 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center justify-between sm:justify-start gap-4">
+        <div>
+          <div id="barCountLabel" class="text-xs text-porcelain/70">Выбрано: 1 услуга</div>
+          <div class="flex items-baseline gap-2.5 mt-0.5">
+            <span id="barTotalPrice" class="text-lg font-semibold">2 400 ₽</span>
+            <span class="text-porcelain/40">•</span>
+            <span id="barTotalTime" class="text-xs text-porcelain/80">1 ч 30 мин</span>
+          </div>
+        </div>
+      </div>
+      <button
+        id="barOpenDrawerBtn"
+        type="button"
+        class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-terracotta hover:bg-terracottaHover text-porcelain text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+      >
+        Выбрать мастера и время →
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 8. БОКОВАЯ ШТОРКА ЗАПИСИ (SLIDE-OVER DRAWER) ==================== -->
+  <div id="bookingDrawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <div id="drawerBackdrop" class="absolute inset-0 bg-espresso/45 backdrop-blur-xs transition-opacity"></div>
+
+    <div
+      id="drawerPanel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerHeading"
+      class="drawer-panel drawer-closed-mobile absolute bottom-0 left-0 right-0 lg:left-auto lg:top-0 lg:w-[480px] max-h-[92vh] lg:max-h-none lg:h-full bg-porcelain border-t lg:border-t-0 lg:border-l border-hairline rounded-t-3xl lg:rounded-none shadow-2xl flex flex-col"
+    >
+      <!-- Шапка шторки -->
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <h2 id="drawerHeading" class="font-serif text-2xl font-medium text-espresso">Ваш визит</h2>
+          <p class="text-xs text-coffee">Онлайн-запись без предоплаты</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" aria-label="Закрыть окно записи" class="p-2 rounded-full text-coffee hover:text-espresso hover:bg-linen transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Прокручиваемое содержимое шторки -->
+      <div class="flex-1 overflow-y-auto px-6 py-5">
+        <!-- ФОРМА ЗАПИСИ -->
+        <form id="bookingForm" novalidate class="space-y-6">
+          <!-- Выбранные услуги -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs uppercase tracking-wider text-coffee font-medium">Выбранные услуги</span>
+              <button id="drawerAddMoreBtn" type="button" class="text-xs text-terracotta hover:underline cursor-pointer">
+                + Добавить из меню
+              </button>
+            </div>
+            <div id="drawerServicesBox" class="rounded-2xl bg-linen/70 border border-hairline p-4 space-y-2.5"></div>
+          </div>
+
+          <!-- Выбор мастера -->
+          <div>
+            <span class="block text-xs uppercase tracking-wider text-coffee font-medium mb-2.5">Мастер</span>
+            <div id="drawerMasterGroup" class="grid grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- Выбор даты -->
+          <div>
+            <span class="block text-xs uppercase tracking-wider text-coffee font-medium mb-2.5">Дата</span>
+            <div id="drawerDateGroup" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+          </div>
+
+          <!-- Выбор времени -->
+          <div>
+            <span class="block text-xs uppercase tracking-wider text-coffee font-medium mb-2.5">Время</span>
+            <div id="drawerTimeGroup" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Контактные данные -->
+          <div class="space-y-3.5 pt-2 border-t border-hairline">
+            <div>
+              <label for="guestName" class="block text-xs text-coffee mb-1.5">Ваше имя</label>
+              <input
+                id="guestName"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Например, Анна"
+                class="w-full px-4 py-3 rounded-xl bg-white/80 border border-hairline text-sm text-espresso placeholder:text-coffee/50 focus:outline-none focus:border-terracotta transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="guestPhone" class="block text-xs text-coffee mb-1.5">Телефон</label>
+              <input
+                id="guestPhone"
+                type="tel"
+                inputmode="numeric"
+                required
+                autocomplete="tel"
+                placeholder="+7 (999) 000-00-00"
+                class="w-full px-4 py-3 rounded-xl bg-white/80 border border-hairline text-sm text-espresso placeholder:text-coffee/50 focus:outline-none focus:border-terracotta transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="guestComment" class="block text-xs text-coffee mb-1.5">Комментарий (по желанию)</label>
+              <input
+                id="guestComment"
+                type="text"
+                placeholder="Например: снятие чужого покрытия, аллергия"
+                class="w-full px-4 py-3 rounded-xl bg-white/80 border border-hairline text-sm text-espresso placeholder:text-coffee/50 focus:outline-none focus:border-terracotta transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Обязательный чекбокс 152-ФЗ (по умолчанию НЕ отмечен) -->
+          <div class="pt-1">
+            <label class="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                id="consentCheckbox"
+                type="checkbox"
+                class="mt-0.5 w-4 h-4 rounded border-hairline accent-terracotta cursor-pointer shrink-0"
+              />
+              <span class="text-xs text-coffee leading-relaxed">
+                Соглашаюсь с
+                <button id="openPolicyFromFormBtn" type="button" class="text-espresso underline underline-offset-2 hover:text-terracotta transition-colors cursor-pointer">
+                  Политикой обработки персональных данных
+                </button>
+                студии «МИНДАЛЬ»
+              </span>
+            </label>
+          </div>
+
+          <!-- Блок ошибки валидации -->
+          <div id="bookingError" class="hidden rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs text-red-800"></div>
+
+          <!-- Кнопка подтверждения -->
+          <div class="space-y-3 pt-1">
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-full bg-espresso hover:bg-terracotta text-porcelain text-sm font-medium transition-colors cursor-pointer"
+            >
+              Подтвердить запись
+            </button>
+            <div class="text-center">
+              <a
+                href="https://t.me/mindal_beauty_demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs text-coffee hover:text-espresso underline underline-offset-4 transition-colors"
+              >
+                Или записаться напрямую в Telegram
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <!-- КАРТОЧКА-БИЛЕТ ПОДТВЕРЖДЕНИЯ (строго через textContent) -->
+        <div id="bookingTicket" class="hidden space-y-6">
+          <div class="rounded-2xl bg-linen border border-hairline p-5 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-dashed border-hairline">
+              <div>
+                <div id="ticketNumber" class="text-xs uppercase tracking-wider text-terracotta font-semibold"></div>
+                <h3 class="font-serif text-2xl font-medium text-espresso mt-0.5">Вы записаны</h3>
+              </div>
+              <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+            </div>
+
+            <dl class="space-y-2.5 text-sm">
+              <div class="flex justify-between gap-4">
+                <dt class="text-coffee">Мастер</dt>
+                <dd id="ticketMaster" class="font-medium text-espresso text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-coffee">Дата и время</dt>
+                <dd id="ticketDateTime" class="font-medium text-espresso text-right"></dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-coffee">Гость</dt>
+                <dd id="ticketGuest" class="font-medium text-espresso text-right"></dd>
+              </div>
+              <div id="ticketCommentRow" class="hidden flex justify-between gap-4">
+                <dt class="text-coffee">Комментарий</dt>
+                <dd id="ticketComment" class="text-espresso text-right"></dd>
+              </div>
+            </dl>
+
+            <div class="pt-3 border-t border-hairline">
+              <div class="text-xs uppercase tracking-wider text-coffee mb-2">Услуги</div>
+              <ul id="ticketServicesList" class="space-y-1.5 text-sm text-espresso"></ul>
+            </div>
+
+            <div class="pt-3 border-t border-dashed border-hairline flex items-baseline justify-between">
+              <span id="ticketDuration" class="text-xs text-coffee"></span>
+              <span id="ticketTotal" class="font-serif text-2xl font-semibold text-espresso"></span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <button
+              id="copyTicketBtn"
+              type="button"
+              class="w-full py-3 px-5 rounded-full border border-espresso/25 hover:border-espresso text-espresso text-sm font-medium transition-colors cursor-pointer"
+            >
+              Скопировать детали визита
+            </button>
+            <button
+              id="newBookingBtn"
+              type="button"
+              class="w-full py-2.5 text-xs text-coffee hover:text-espresso underline underline-offset-4 cursor-pointer"
+            >
+              Оформить ещё одну запись
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ЛАЙТБОКС ДЛЯ ПОРТФОЛИО ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-hidden="true">
+    <div id="lightboxBackdrop" class="absolute inset-0 bg-espresso/80 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-2xl w-full bg-porcelain rounded-3xl overflow-hidden border border-hairline shadow-2xl">
+      <button
+        id="closeLightboxBtn"
+        type="button"
+        aria-label="Закрыть фото"
+        class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-porcelain/90 text-espresso hover:bg-white flex items-center justify-center shadow-sm cursor-pointer"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="img-warm-bg max-h-[72vh] overflow-hidden flex items-center justify-center">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[72vh] object-cover" />
+      </div>
+      <div class="px-6 py-4 flex items-center justify-between gap-4">
+        <div id="lightboxTitle" class="font-medium text-sm sm:text-base text-espresso"></div>
+        <div id="lightboxDuration" class="text-xs text-coffee shrink-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО ПОЛИТИКИ 152-ФЗ ==================== -->
+  <div id="policyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" aria-hidden="true">
+    <div id="policyBackdrop" class="absolute inset-0 bg-espresso/55 backdrop-blur-xs"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="policyTitle" class="relative z-10 max-w-xl w-full max-h-[85vh] bg-porcelain rounded-3xl border border-hairline shadow-2xl flex flex-col">
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between gap-4 shrink-0">
+        <h3 id="policyTitle" class="font-serif text-2xl font-medium text-espresso">Политика обработки персональных данных</h3>
+        <button id="closePolicyBtn" type="button" aria-label="Закрыть политику" class="p-2 rounded-full text-coffee hover:text-espresso hover:bg-linen transition-colors cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto text-xs sm:text-sm text-coffee space-y-3.5 leading-relaxed">
+        <p><strong class="text-espresso">1. Общие положения.</strong> Настоящая Политика определяет порядок обработки и защиты персональных данных посетителей сайта студии красоты «МИНДАЛЬ» (далее — Студия) в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>
+        <p><strong class="text-espresso">2. Какие данные мы собираем.</strong> При оформлении онлайн-записи вы добровольно передаёте имя, контактный номер телефона и, при желании, комментарий к визиту.</p>
+        <p><strong class="text-espresso">3. Цели обработки.</strong> Данные используются исключительно для подтверждения записи, уточнения деталей процедуры, напоминания о визите и обратной связи по вашему запросу.</p>
+        <p><strong class="text-espresso">4. Передача и хранение.</strong> Студия не передаёт персональные данные третьим лицам, за исключением случаев, предусмотренных законодательством РФ, и принимает необходимые меры для защиты информации от несанкционированного доступа.</p>
+        <p><strong class="text-espresso">5. Отзыв согласия.</strong> Вы вправе в любой момент запросить уточнение или удаление ваших данных, связавшись с администратором Студии по телефону +7 (900) 555-35-35.</p>
+      </div>
+      <div class="px-6 py-4 border-t border-hairline flex justify-end shrink-0">
+        <button id="policyOkBtn" type="button" class="px-6 py-2.5 rounded-full bg-espresso hover:bg-terracotta text-porcelain text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+          Понятно
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТ ЛОГИКИ ==================== -->
+  <script>
+    // Каталог услуг
+    const SERVICES = [
+      // Маникюр
+      { id: 'man-gel', cat: 'manicure', title: 'Маникюр с покрытием гель-лак', desc: 'Снятие, комбинированный маникюр, выравнивание и однотонное покрытие', duration: 90, price: 2400 },
+      { id: 'man-clean', cat: 'manicure', title: 'Комбинированный маникюр без покрытия', desc: 'Бережная обработка кутикулы, придание формы и уход маслом', duration: 50, price: 1400 },
+      { id: 'man-japan', cat: 'manicure', title: 'Японский эко-маникюр P.Shine', desc: 'Восстановление ногтевой пластины минеральной пастой и воском', duration: 70, price: 2100 },
+      { id: 'man-hard', cat: 'manicure', title: 'Укрепление гелем + покрытие', desc: 'Архитектурное выравнивание твёрдым гелем для тонких ногтей', duration: 110, price: 2900 },
+
+      // Педикюр
+      { id: 'ped-full', cat: 'pedicure', title: 'Полный смарт-педикюр с покрытием', desc: 'Обработка стоп дисками, пальчиков, покрытие гель-лаком и крем', duration: 100, price: 3100 },
+      { id: 'ped-toes', cat: 'pedicure', title: 'Экспресс-педикюр (пальчики + покрытие)', desc: 'Обработка ногтевой пластины, кутикулы и однотонное покрытие', duration: 60, price: 2300 },
+      { id: 'ped-clean', cat: 'pedicure', title: 'Гигиенический педикюр без покрытия', desc: 'Деликатная обработка стоп и ногтей, полировка и увлажнение', duration: 70, price: 2400 },
+      { id: 'ped-podo', cat: 'pedicure', title: 'Подологическая обработка стоп', desc: 'Работа со сложными участками, трещинами и вросшим углом', duration: 90, price: 3400 },
+
+      // Брови и ресницы
+      { id: 'brw-arch', cat: 'brows', title: 'Архитектура и окрашивание бровей', desc: 'Подбор формы, коррекция воском/пинцетом и окрашивание краской', duration: 45, price: 1500 },
+      { id: 'brw-lami', cat: 'brows', title: 'Долговременная укладка бровей', desc: 'Ламинирование, коррекция, окрашивание и уход-восстановление', duration: 60, price: 2200 },
+      { id: 'lsh-lami', cat: 'brows', title: 'Ламинирование ресниц + ботокс', desc: 'Естественный изгиб, окрашивание и питание составом на 6 недель', duration: 75, price: 2700 },
+      { id: 'brw-corr', cat: 'brows', title: 'Деликатная коррекция без окрашивания', desc: 'Прореживание, чистая форма воском и пинцетом, укладка гелем', duration: 30, price: 900 },
+
+      // Комплексы в 4 руки
+      { id: 'cmp-mp', cat: 'complex', title: 'Маникюр + педикюр с покрытием в 4 руки', desc: 'Два мастера одновременно в мягком кресле-реклайнере', duration: 110, price: 5300 },
+      { id: 'cmp-mb', cat: 'complex', title: 'Маникюр + архитектура бровей в 4 руки', desc: 'Идеальный быстрый сет перед важной встречей или поездкой', duration: 90, price: 3700 },
+      { id: 'cmp-ml', cat: 'complex', title: 'Маникюр + ламинирование ресниц в 4 руки', desc: 'Полное обновление образа за один спокойный визит', duration: 100, price: 4900 },
+      { id: 'cmp-pb', cat: 'complex', title: 'Смарт-педикюр + укладка бровей в 4 руки', desc: 'Полная обработка стоп с покрытием и уход за бровями', duration: 100, price: 5100 }
+    ];
+
+    // Команда мастеров с ближайшими окошками
+    const MASTERS = [
+      {
+        id: 'alina',
+        name: 'Алина Соколова',
+        role: 'Топ-мастер маникюра',
+        exp: 'Стаж 6 лет',
+        photo: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=700&q=80',
+        slots: [
+          { dayOffset: 0, time: '16:30', label: 'Сегодня 16:30' },
+          { dayOffset: 1, time: '11:00', label: 'Завтра 11:00' },
+          { dayOffset: 1, time: '14:30', label: 'Завтра 14:30' }
+        ]
+      },
+      {
+        id: 'daria',
+        name: 'Дарья Волкова',
+        role: 'Мастер-бровист и ламимейкер',
+        exp: 'Стаж 4 года',
+        photo: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80',
+        slots: [
+          { dayOffset: 0, time: '18:00', label: 'Сегодня 18:00' },
+          { dayOffset: 1, time: '12:30', label: 'Завтра 12:30' },
+          { dayOffset: 2, time: '10:00', label: 'Послезавтра 10:00' }
+        ]
+      },
+      {
+        id: 'maria',
+        name: 'Мария Кравцова',
+        role: 'Мастер педикюра и подологии',
+        exp: 'Стаж 5 лет',
+        photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=80',
+        slots: [
+          { dayOffset: 1, time: '10:00', label: 'Завтра 10:00' },
+          { dayOffset: 1, time: '16:30', label: 'Завтра 16:30' },
+          { dayOffset: 2, time: '12:30', label: 'Послезавтра 12:30' }
+        ]
+      }
+    ];
+
+    // Галерея работ
+    const PORTFOLIO = [
+      { id: 'p1', cat: 'manicure', title: 'Молочный нюд с укреплением', duration: '1 ч 40 мин', img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80' },
+      { id: 'p2', cat: 'brows', title: 'Воздушная архитектура и укладка бровей', duration: '1 ч', img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80' },
+      { id: 'p3', cat: 'pedicure', title: 'Смарт-педикюр с деликатным покрытием', duration: '1 ч 40 мин', img: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80' },
+      { id: 'p4', cat: 'manicure', title: 'Минималистичный френч на короткой длине', duration: '1 ч 30 мин', img: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80' },
+      { id: 'p5', cat: 'brows', title: 'Ламинирование ресниц с мягким изгибом', duration: '1 ч 15 мин', img: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80' },
+      { id: 'p6', cat: 'manicure', title: 'Японский эко-маникюр и натуральный блеск', duration: '1 ч 10 мин', img: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80' }
+    ];
+
+    const TIME_SLOTS = ['10:00', '11:00', '12:30', '14:30', '16:30', '18:00', '19:30'];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Состояние приложения
+      const state = {
+        activeCategory: 'manicure',
+        activePortfolioFilter: 'all',
+        selectedServiceIds: new Set(),
+        selectedMasterId: 'any',
+        selectedDateIndex: 0,
+        selectedTime: '14:30',
+        dates: [],
+        lastTicketText: ''
+      };
+
+      // Генерация 5 ближайших дат
+      function buildDates() {
+        const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+        const days = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+        const arr = [];
+        for (let i = 0; i < 5; i++) {
+          const d = new Date();
+          d.setDate(d.getDate() + i);
+          let label = `${d.getDate()} ${months[d.getMonth()]}, ${days[d.getDay()]}`;
+          if (i === 0) label = 'Сегодня';
+          if (i === 1) label = 'Завтра';
+          if (i === 2) label = 'Послезавтра';
+          arr.push({ index: i, label });
+        }
+        state.dates = arr;
+      }
+
+      function formatRub(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      }
+
+      function formatDuration(mins) {
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        if (h === 0) return `${m} мин`;
+        if (m === 0) return `${h} ч`;
+        return `${h} ч ${m} мин`;
+      }
+
+      function pluralServices(n) {
+        if (n % 10 === 1 && n % 100 !== 11) return `${n} услуга`;
+        if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return `${n} услуги`;
+        return `${n} услуг`;
+      }
+
+      function getSelectedServices() {
+        return SERVICES.filter((s) => state.selectedServiceIds.has(s.id));
+      }
+
+      function getMasterName(id) {
+        if (id === 'any') return 'Любой свободный мастер';
+        const m = MASTERS.find((item) => item.id === id);
+        return m ? m.name : 'Любой свободный мастер';
+      }
+
+      // ==================== 1. МЕНЮ УСЛУГ И ПЛАВАЮЩАЯ ПАНЕЛЬ ====================
+      const servicesList = document.getElementById('servicesList');
+      const serviceTabs = document.querySelectorAll('.service-tab');
+      const headerVisitCount = document.getElementById('headerVisitCount');
+      const floatingVisitBar = document.getElementById('floatingVisitBar');
+      const barCountLabel = document.getElementById('barCountLabel');
+      const barTotalPrice = document.getElementById('barTotalPrice');
+      const barTotalTime = document.getElementById('barTotalTime');
+
+      function renderServices() {
+        const items = SERVICES.filter((s) => s.cat === state.activeCategory);
+        servicesList.innerHTML = items.map((s) => {
+          const added = state.selectedServiceIds.has(s.id);
+          return `
+            <div class="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="max-w-xl">
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h3 class="text-base sm:text-lg font-medium text-espresso">${s.title}</h3>
+                  <span class="text-xs text-coffee">${formatDuration(s.duration)}</span>
+                </div>
+                <p class="mt-1 text-xs sm:text-sm text-coffee leading-relaxed">${s.desc}</p>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-5 shrink-0">
+                <span class="font-serif text-2xl font-medium text-espresso whitespace-nowrap">${formatRub(s.price)}</span>
+                <button
+                  type="button"
+                  data-toggle-service="${s.id}"
+                  class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors cursor-pointer whitespace-nowrap ${
+                    added
+                      ? 'bg-terracotta text-porcelain border-terracotta'
+                      : 'bg-transparent text-espresso border-espresso/25 hover:border-espresso'
+                  }"
+                >
+                  ${added ? 'Добавлено ✓' : '+ Добавить'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        servicesList.querySelectorAll('[data-toggle-service]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleService;
+            if (state.selectedServiceIds.has(id)) state.selectedServiceIds.delete(id);
+            else state.selectedServiceIds.add(id);
+            renderServices();
+            updateVisitSummary();
+          });
+        });
+      }
+
+      function updateVisitSummary() {
+        const list = getSelectedServices();
+        const count = list.length;
+        const totalMins = list.reduce((sum, s) => sum + s.duration, 0);
+        const totalPrice = list.reduce((sum, s) => sum + s.price, 0);
+
+        headerVisitCount.textContent = String(count);
+
+        if (count > 0) {
+          floatingVisitBar.classList.remove('floating-bar-hidden');
+          barCountLabel.textContent = `Выбрано: ${pluralServices(count)}`;
+          barTotalPrice.textContent = formatRub(totalPrice);
+          barTotalTime.textContent = formatDuration(totalMins);
+        } else {
+          floatingVisitBar.classList.add('floating-bar-hidden');
+        }
+
+        renderDrawerServices();
+      }
+
+      serviceTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          state.activeCategory = tab.dataset.cat;
+          serviceTabs.forEach((t) => {
+            t.classList.remove('bg-espresso', 'text-porcelain', 'border-espresso');
+            t.classList.add('bg-transparent', 'text-coffee', 'border-hairline');
+          });
+          tab.classList.add('bg-espresso', 'text-porcelain', 'border-espresso');
+          tab.classList.remove('bg-transparent', 'text-coffee', 'border-hairline');
+          renderServices();
+        });
+      });
+
+      // ==================== 2. КОМАНДА МАСТЕРОВ ====================
+      const mastersGrid = document.getElementById('mastersGrid');
+
+      function renderMasters() {
+        mastersGrid.innerHTML = MASTERS.map((m) => `
+          <article class="rounded-3xl bg-porcelain border border-hairline overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="img-warm-bg aspect-[4/4.2] overflow-hidden">
+                <img
+                  src="${m.photo}"
+                  alt="${m.name} — ${m.role}"
+                  class="w-full h-full object-cover"
+                  onerror="this.onerror=null;this.src='https://placehold.co/600x640/EDE5DC/6A5E56?text=${encodeURIComponent(m.name)}';"
+                />
+              </div>
+              <div class="p-6 pb-4">
+                <div class="text-xs uppercase tracking-wider text-terracotta font-medium">${m.exp}</div>
+                <h3 class="mt-1 font-serif text-2xl font-medium text-espresso">${m.name}</h3>
+                <p class="mt-0.5 text-sm text-coffee">${m.role}</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-3 border-t border-hairline">
+              <div class="text-[11px] uppercase tracking-wider text-coffee mb-2.5">Ближайшие окошки</div>
+              <div class="flex flex-wrap gap-2">
+                ${m.slots.map((slot) => `
+                  <button
+                    type="button"
+                    data-quick-master="${m.id}"
+                    data-quick-day="${slot.dayOffset}"
+                    data-quick-time="${slot.time}"
+                    class="px-3 py-1.5 rounded-full bg-linen hover:bg-espresso hover:text-porcelain border border-hairline hover:border-espresso text-xs font-medium text-espresso transition-colors cursor-pointer"
+                  >
+                    ${slot.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        mastersGrid.querySelectorAll('[data-quick-master]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedMasterId = btn.dataset.quickMaster;
+            state.selectedDateIndex = parseInt(btn.dataset.quickDay, 10);
+            state.selectedTime = btn.dataset.quickTime;
+            openBookingDrawer();
+          });
+        });
+      }
+
+      // ==================== 3. ПОРТФОЛИО И ЛАЙТБОКС ====================
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      const portfolioFilters = document.querySelectorAll('.portfolio-filter');
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxDuration = document.getElementById('lightboxDuration');
+
+      function renderPortfolio() {
+        const items = state.activePortfolioFilter === 'all'
+          ? PORTFOLIO
+          : PORTFOLIO.filter((p) => p.cat === state.activePortfolioFilter);
+
+        portfolioGrid.innerHTML = items.map((p) => `
+          <figure class="group cursor-pointer" data-open-photo="${p.id}">
+            <div class="rounded-2xl overflow-hidden border border-hairline img-warm-bg aspect-[4/3.4]">
+              <img
+                src="${p.img}"
+                alt="${p.title}"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                onerror="this.onerror=null;this.src='https://placehold.co/700x600/EDE5DC/6A5E56?text=%D0%9C%D0%98%D0%9D%D0%94%D0%90%D0%9B%D0%AC';"
+              />
+            </div>
+            <figcaption class="mt-3 flex items-baseline justify-between gap-3">
+              <span class="text-sm font-medium text-espresso">${p.title}</span>
+              <span class="text-xs text-coffee shrink-0">${p.duration}</span>
+            </figcaption>
+          </figure>
+        `).join('');
+
+        portfolioGrid.querySelectorAll('[data-open-photo]').forEach((fig) => {
+          fig.addEventListener('click', () => {
+            const item = PORTFOLIO.find((x) => x.id === fig.dataset.openPhoto);
+            if (!item) return;
+            lightboxImg.src = item.img;
+            lightboxImg.alt = item.title;
+            lightboxTitle.textContent = item.title;
+            lightboxDuration.textContent = item.duration;
+            lightboxModal.classList.remove('hidden');
+            lightboxModal.classList.add('flex');
+            lightboxModal.setAttribute('aria-hidden', 'false');
+          });
+        });
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        lightboxModal.setAttribute('aria-hidden', 'true');
+      }
+
+      portfolioFilters.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activePortfolioFilter = btn.dataset.filter;
+          portfolioFilters.forEach((b) => {
+            b.classList.remove('bg-espresso', 'text-porcelain', 'border-espresso');
+            b.classList.add('bg-transparent', 'text-coffee', 'border-hairline');
+          });
+          btn.classList.add('bg-espresso', 'text-porcelain', 'border-espresso');
+          btn.classList.remove('bg-transparent', 'text-coffee', 'border-hairline');
+          renderPortfolio();
+        });
+      });
+
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+
+      // ==================== 4. БОКОВАЯ ШТОРКА ЗАПИСИ ====================
+      const bookingDrawer = document.getElementById('bookingDrawer');
+      const drawerPanel = document.getElementById('drawerPanel');
+      const drawerServicesBox = document.getElementById('drawerServicesBox');
+      const drawerMasterGroup = document.getElementById('drawerMasterGroup');
+      const drawerDateGroup = document.getElementById('drawerDateGroup');
+      const drawerTimeGroup = document.getElementById('drawerTimeGroup');
+      const bookingForm = document.getElementById('bookingForm');
+      const bookingTicket = document.getElementById('bookingTicket');
+      const bookingError = document.getElementById('bookingError');
+      const consentCheckbox = document.getElementById('consentCheckbox');
+
+      function openBookingDrawer() {
+        bookingTicket.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+        bookingError.classList.add('hidden');
+
+        renderDrawerServices();
+        renderDrawerMasters();
+        renderDrawerDates();
+        renderDrawerTimes();
+
+        bookingDrawer.classList.remove('hidden');
+        bookingDrawer.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+          drawerPanel.classList.remove('drawer-closed-mobile');
+        });
+      }
+
+      function closeBookingDrawer() {
+        drawerPanel.classList.add('drawer-closed-mobile');
+        setTimeout(() => {
+          bookingDrawer.classList.add('hidden');
+          bookingDrawer.setAttribute('aria-hidden', 'true');
+        }, 280);
+      }
+
+      function renderDrawerServices() {
+        const list = getSelectedServices();
+        if (list.length === 0) {
+          drawerServicesBox.innerHTML = `
+            <div class="text-xs text-coffee flex items-center justify-between gap-3">
+              <span>Услуги пока не выбраны — можно определиться с мастером на месте или добавить сейчас.</span>
+            </div>
+          `;
+          return;
+        }
+
+        const totalMins = list.reduce((sum, s) => sum + s.duration, 0);
+        const totalPrice = list.reduce((sum, s) => sum + s.price, 0);
+
+        drawerServicesBox.innerHTML = `
+          <div class="space-y-2">
+            ${list.map((s) => `
+              <div class="flex items-start justify-between gap-3 text-xs sm:text-sm">
+                <div>
+                  <div class="font-medium text-espresso">${s.title}</div>
+                  <div class="text-[11px] text-coffee">${formatDuration(s.duration)} • ${formatRub(s.price)}</div>
+                </div>
+                <button type="button" data-remove-service="${s.id}" aria-label="Удалить услугу" class="text-coffee hover:text-terracotta px-1.5 py-0.5 text-xs cursor-pointer">✕</button>
+              </div>
+            `).join('')}
+          </div>
+          <div class="pt-2.5 border-t border-hairline flex items-baseline justify-between text-xs">
+            <span class="text-coffee">Итого: ${formatDuration(totalMins)}</span>
+            <span class="font-serif text-xl font-semibold text-espresso">${formatRub(totalPrice)}</span>
+          </div>
+        `;
+
+        drawerServicesBox.querySelectorAll('[data-remove-service]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedServiceIds.delete(btn.dataset.removeService);
+            renderServices();
+            updateVisitSummary();
+          });
+        });
+      }
+
+      function renderDrawerMasters() {
+        const options = [{ id: 'any', name: 'Любой свободный' }, ...MASTERS.map((m) => ({ id: m.id, name: m.name }))];
+        drawerMasterGroup.innerHTML = options.map((opt) => {
+          const active = state.selectedMasterId === opt.id;
+          return `
+            <button
+              type="button"
+              data-pick-master="${opt.id}"
+              class="px-3 py-2.5 rounded-xl border text-xs font-medium text-left transition-colors cursor-pointer ${
+                active
+                  ? 'bg-espresso text-porcelain border-espresso'
+                  : 'bg-white/70 text-espresso border-hairline hover:border-espresso/40'
+              }"
+            >
+              ${opt.name}
+            </button>
+          `;
+        }).join('');
+
+        drawerMasterGroup.querySelectorAll('[data-pick-master]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedMasterId = btn.dataset.pickMaster;
+            renderDrawerMasters();
+          });
+        });
+      }
+
+      function renderDrawerDates() {
+        drawerDateGroup.innerHTML = state.dates.map((d) => {
+          const active = state.selectedDateIndex === d.index;
+          return `
+            <button
+              type="button"
+              data-pick-date="${d.index}"
+              class="px-3.5 py-2 rounded-full border text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                active
+                  ? 'bg-espresso text-porcelain border-espresso'
+                  : 'bg-white/70 text-coffee border-hairline hover:border-espresso/40 hover:text-espresso'
+              }"
+            >
+              ${d.label}
+            </button>
+          `;
+        }).join('');
+
+        drawerDateGroup.querySelectorAll('[data-pick-date]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedDateIndex = parseInt(btn.dataset.pickDate, 10);
+            renderDrawerDates();
+          });
+        });
+      }
+
+      function renderDrawerTimes() {
+        drawerTimeGroup.innerHTML = TIME_SLOTS.map((t) => {
+          const active = state.selectedTime === t;
+          return `
+            <button
+              type="button"
+              data-pick-time="${t}"
+              class="px-3.5 py-2 rounded-full border text-xs font-medium transition-colors cursor-pointer ${
+                active
+                  ? 'bg-terracotta text-porcelain border-terracotta'
+                  : 'bg-white/70 text-espresso border-hairline hover:border-espresso/40'
+              }"
+            >
+              ${t}
+            </button>
+          `;
+        }).join('');
+
+        drawerTimeGroup.querySelectorAll('[data-pick-time]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedTime = btn.dataset.pickTime;
+            renderDrawerTimes();
+          });
+        });
+      }
+
+      // Мягкая маска телефона +7 (___) ___-__-__
+      const guestPhone = document.getElementById('guestPhone');
+      guestPhone.addEventListener('input', (e) => {
+        let d = e.target.value.replace(/\D/g, '');
+        if (!d) { e.target.value = ''; return; }
+        if (d[0] === '8' || d[0] === '7') d = '7' + d.slice(1);
+        else d = '7' + d;
+        d = d.slice(0, 11);
+
+        let out = '+7';
+        if (d.length > 1) out += ' (' + d.slice(1, 4);
+        if (d.length >= 4) out += ')';
+        if (d.length > 4) out += ' ' + d.slice(4, 7);
+        if (d.length > 7) out += '-' + d.slice(7, 9);
+        if (d.length > 9) out += '-' + d.slice(9, 11);
+        e.target.value = out;
+      });
+
+      // Отправка формы и рендер билета СТРОГО через textContent (защита от XSS)
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        bookingError.classList.add('hidden');
+
+        const nameVal = document.getElementById('guestName').value.trim();
+        const phoneVal = guestPhone.value.trim();
+        const phoneDigits = phoneVal.replace(/\D/g, '');
+        const commentVal = document.getElementById('guestComment').value.trim();
+
+        if (nameVal.length < 2) {
+          bookingError.textContent = 'Пожалуйста, укажите ваше имя.';
+          bookingError.classList.remove('hidden');
+          return;
+        }
+        if (phoneDigits.length !== 11) {
+          bookingError.textContent = 'Введите корректный номер телефона из 11 цифр.';
+          bookingError.classList.remove('hidden');
+          return;
+        }
+        if (!consentCheckbox.checked) {
+          bookingError.textContent = 'Для оформления записи необходимо согласиться с Политикой обработки персональных данных.';
+          bookingError.classList.remove('hidden');
+          return;
+        }
+
+        const list = getSelectedServices();
+        const totalMins = list.reduce((sum, s) => sum + s.duration, 0);
+        const totalPrice = list.reduce((sum, s) => sum + s.price, 0);
+        const dateObj = state.dates[state.selectedDateIndex] || state.dates[0];
+        const masterName = getMasterName(state.selectedMasterId);
+        const code = `MND-${Math.floor(1000 + Math.random() * 9000)}`;
+
+        // Безопасная вставка всех данных через textContent
+        document.getElementById('ticketNumber').textContent = `Запись #${code}`;
+        document.getElementById('ticketMaster').textContent = masterName;
+        document.getElementById('ticketDateTime').textContent = `${dateObj.label}, ${state.selectedTime}`;
+        document.getElementById('ticketGuest').textContent = `${nameVal} (${phoneVal})`;
+
+        const commentRow = document.getElementById('ticketCommentRow');
+        const ticketCommentEl = document.getElementById('ticketComment');
+        if (commentVal) {
+          ticketCommentEl.textContent = commentVal;
+          commentRow.classList.remove('hidden');
+        } else {
+          ticketCommentEl.textContent = '';
+          commentRow.classList.add('hidden');
+        }
+
+        const servicesUl = document.getElementById('ticketServicesList');
+        servicesUl.textContent = '';
+        if (list.length > 0) {
+          list.forEach((s) => {
+            const li = document.createElement('li');
+            li.className = 'flex justify-between gap-3';
+            const left = document.createElement('span');
+            left.textContent = s.title;
+            const right = document.createElement('span');
+            right.className = 'text-coffee shrink-0';
+            right.textContent = formatRub(s.price);
+            li.appendChild(left);
+            li.appendChild(right);
+            servicesUl.appendChild(li);
+          });
+          document.getElementById('ticketDuration').textContent = `Длительность: ~${formatDuration(totalMins)}`;
+          document.getElementById('ticketTotal').textContent = formatRub(totalPrice);
+        } else {
+          const li = document.createElement('li');
+          li.className = 'text-coffee';
+          li.textContent = 'Уточнение процедур на месте с мастером';
+          servicesUl.appendChild(li);
+          document.getElementById('ticketDuration').textContent = 'Длительность уточнит мастер';
+          document.getElementById('ticketTotal').textContent = 'По меню услуг';
+        }
+
+        const servicesText = list.length > 0
+          ? list.map((s) => `${s.title} (${formatRub(s.price)})`).join(', ')
+          : 'Уточнение на месте';
+
+        state.lastTicketText =
+`Запись #${code} — Студия «МИНДАЛЬ»
+Мастер: ${masterName}
+Дата и время: ${dateObj.label} в ${state.selectedTime}
+Услуги: ${servicesText}
+Гость: ${nameVal}, ${phoneVal}${commentVal ? `\nКомментарий: ${commentVal}` : ''}
+Адрес: ул. Свободы, 34`;
+
+        bookingForm.classList.add('hidden');
+        bookingTicket.classList.remove('hidden');
+      });
+
+      // Копирование деталей визита (совместимо с iframe)
+      const copyTicketBtn = document.getElementById('copyTicketBtn');
+      copyTicketBtn.addEventListener('click', () => {
+        if (!state.lastTicketText) return;
+        const ta = document.createElement('textarea');
+        ta.value = state.lastTicketText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          copyTicketBtn.textContent = 'Детали скопированы ✓';
+          setTimeout(() => {
+            copyTicketBtn.textContent = 'Скопировать детали визита';
+          }, 2200);
+        } catch (err) {
+          copyTicketBtn.textContent = 'Не удалось скопировать';
+        }
+        document.body.removeChild(ta);
+      });
+
+      document.getElementById('newBookingBtn').addEventListener('click', () => {
+        bookingForm.reset();
+        consentCheckbox.checked = false;
+        bookingTicket.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+
+      // Кнопки открытия/закрытия шторки
+      document.getElementById('headerVisitBtn').addEventListener('click', openBookingDrawer);
+      document.getElementById('heroBookNowBtn').addEventListener('click', openBookingDrawer);
+      document.getElementById('barOpenDrawerBtn').addEventListener('click', openBookingDrawer);
+      document.getElementById('contactsBookBtn').addEventListener('click', openBookingDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeBookingDrawer);
+      document.getElementById('drawerBackdrop').addEventListener('click', closeBookingDrawer);
+      document.getElementById('drawerAddMoreBtn').addEventListener('click', () => {
+        closeBookingDrawer();
+        document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // ==================== 5. МОДАЛЬНОЕ ОКНО ПОЛИТИКИ 152-ФЗ ====================
+      const policyModal = document.getElementById('policyModal');
+
+      function openPolicyModal() {
+        policyModal.classList.remove('hidden');
+        policyModal.classList.add('flex');
+        policyModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closePolicyModal() {
+        policyModal.classList.add('hidden');
+        policyModal.classList.remove('flex');
+        policyModal.setAttribute('aria-hidden', 'true');
+      }
+
+      document.getElementById('openPolicyFromFormBtn').addEventListener('click', openPolicyModal);
+      document.getElementById('footerPolicyBtn').addEventListener('click', openPolicyModal);
+      document.getElementById('closePolicyBtn').addEventListener('click', closePolicyModal);
+      document.getElementById('policyOkBtn').addEventListener('click', closePolicyModal);
+      document.getElementById('policyBackdrop').addEventListener('click', closePolicyModal);
+
+      // ==================== 6. МОБИЛЬНОЕ МЕНЮ ====================
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+
+      function openMobileMenu() {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+      function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      mobileMenuBtn.addEventListener('click', openMobileMenu);
+      document.getElementById('closeMobileMenuBtn').addEventListener('click', closeMobileMenu);
+      document.getElementById('mobileMenuBackdrop').addEventListener('click', closeMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => link.addEventListener('click', closeMobileMenu));
+      document.getElementById('mobileMenuBookBtn').addEventListener('click', () => {
+        closeMobileMenu();
+        openBookingDrawer();
+      });
+
+      // Закрытие всех модалок по Esc
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closePolicyModal();
+          closeMobileMenu();
+          if (!bookingDrawer.classList.contains('hidden')) closeBookingDrawer();
+        }
+      });
+
+      // Первичный рендер
+      buildDates();
+      renderServices();
+      renderMasters();
+      renderPortfolio();
+      updateVisitSummary();
+    });
+  </script>
+</body>
+</html>
